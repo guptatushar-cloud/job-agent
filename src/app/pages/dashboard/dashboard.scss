@@ -1,0 +1,24 @@
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; h1 { font-size: 24px; font-weight: 800; } .page-sub { color: #64748b; margin-top: 4px; font-size: 13px; } }
+.status-live { color: #16a34a; font-weight: 600; }
+.report-header { margin-bottom: 20px; }
+.report-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.report-criteria { font-size: 13px; color: #64748b; }
+.jobs-list { display: flex; flex-direction: column; gap: 16px; }
+.job-card { transition: box-shadow .2s; &:hover { box-shadow: 0 4px 16px rgba(37,99,235,.12); } }
+.jc-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+.jc-rank { background: linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; font-weight:900; font-size:14px; padding:8px 14px; border-radius:10px; white-space:nowrap; min-width:44px; text-align:center; }
+.jc-main { flex: 1; }
+.jc-score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.jc-new { font-size: 11px; }
+.jc-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.jc-meta { font-size: 13px; color: #64748b; }
+.save-btn { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; color: #374151; transition: all .15s; &.saved { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; } &:hover { background: #f1f5f9; } }
+.jc-reason { font-size: 13px; color: #475569; font-style: italic; background: #f8fafc; padding: 12px 16px; border-radius: 8px; border-left: 3px solid #2563eb; margin-bottom: 14px; line-height: 1.6; .reason-label { font-style: normal; font-weight: 600; color: #2563eb; margin-right: 6px; } }
+.jc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.jc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 999; }
+.modal-box { width: 440px; h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; } .modal-sub { color: #64748b; font-size: 13px; margin-bottom: 20px; } }
+.feedback-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; label { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 7px; border: 1.5px solid #e2e8f0; cursor: pointer; &:hover { background: #f8fafc; } input { accent-color: #2563eb; } } }
+textarea { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 13px; resize: none; margin-bottom: 16px; font-family: inherit; &:focus { outline: none; border-color: #2563eb; } }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }

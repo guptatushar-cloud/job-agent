@@ -1,0 +1,89 @@
+<app-navbar [isLoggedIn]="true" />
+
+<div class="page-container">
+
+  <!-- Header row -->
+  <div class="page-header">
+    <div>
+      <h1>Good morning, John 👋</h1>
+      <p class="page-sub">Latest report from today at 6:02am · <span class="status-live">● Live</span> Next scan in 4h 23m</p>
+    </div>
+    <a routerLink="/criteria" class="btn btn-secondary btn-sm">⚙ Manage Criteria</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card"><div class="stat-label">Jobs Found This Week</div><div class="stat-value">247</div><div class="stat-up">↑ 12% vs last week</div></div>
+    <div class="stat-card"><div class="stat-label">Sent To You</div><div class="stat-value">18</div><div class="stat-sub">Across 4 reports</div></div>
+    <div class="stat-card"><div class="stat-label">You Saved</div><div class="stat-value">3</div><div class="stat-sub">This week</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Match Score</div><div class="stat-value">8.2</div><div class="stat-sub">Out of 10</div></div>
+  </div>
+
+  <!-- Report header -->
+  <div class="report-header">
+    <div class="report-title-row">
+      <h2 class="section-title" style="margin:0">Today's Shortlist</h2>
+      <span class="badge badge-blue">4 new matches</span>
+    </div>
+    <p class="report-criteria">Senior .NET Developer · Remote · $120k+ · Chicago or Remote</p>
+  </div>
+
+  <!-- Job cards -->
+  <div class="jobs-list">
+    <div class="job-card card" *ngFor="let job of jobs">
+      <div class="jc-top">
+        <div class="jc-rank">#{{ job.rank }}</div>
+        <div class="jc-main">
+          <div class="jc-score-row">
+            <div class="score-bar">
+              <div class="bar-track"><div class="bar-fill" [style.width]="scoreWidth(job.score)"></div></div>
+              <span class="bar-label">{{ job.score }}/10</span>
+            </div>
+            <span class="badge badge-blue jc-new">NEW</span>
+          </div>
+          <div class="jc-title">{{ job.title }} — <strong>{{ job.company }}</strong></div>
+          <div class="jc-meta">{{ job.location }} &nbsp;·&nbsp; {{ job.salary }} &nbsp;·&nbsp; Posted {{ job.posted }}</div>
+        </div>
+        <button class="save-btn" (click)="toggleSave(job.rank)" [class.saved]="isSaved(job.rank)">
+          {{ isSaved(job.rank) ? '💾 Saved' : '🔖 Save' }}
+        </button>
+      </div>
+
+      <div class="jc-reason">
+        <span class="reason-label">Why AI picked this:</span>
+        "{{ job.reason }}"
+      </div>
+
+      <div class="jc-chips">
+        <span class="chip" [class]="chip.match" *ngFor="let chip of job.chips">
+          {{ chip.match === 'matched' ? '✓' : chip.match === 'unmatched' ? '✗' : '△' }} {{ chip.label }}
+        </span>
+      </div>
+
+      <div class="jc-actions">
+        <a href="#" class="btn btn-primary btn-sm">View Job →</a>
+        <button class="btn btn-secondary btn-sm" (click)="openFeedback(job.rank)">👎 Not Interested</button>
+        <button class="btn btn-ghost btn-sm">✓ Already Applied</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Feedback modal -->
+<div class="modal-overlay" *ngIf="showFeedback !== null" (click)="closeFeedback()">
+  <div class="modal-box card" (click)="$event.stopPropagation()">
+    <h3>Why wasn't this right?</h3>
+    <p class="modal-sub">Help the AI improve your next report</p>
+    <div class="feedback-options">
+      <label *ngFor="let opt of ['Salary too low','Not remote enough','Too junior','Too senior','Wrong tech stack','Wrong industry','Company too large','Company too small']">
+        <input type="radio" name="feedback"> {{ opt }}
+      </label>
+    </div>
+    <textarea placeholder="Anything else? e.g. 'I prefer cloud-native startups'" rows="3"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" (click)="closeFeedback()">Skip</button>
+      <button class="btn btn-primary btn-sm" (click)="closeFeedback()">Save Feedback</button>
+    </div>
+  </div>
+</div>

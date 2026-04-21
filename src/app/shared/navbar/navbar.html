@@ -1,0 +1,33 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a routerLink="/" class="nav-brand">
+      <span class="brand-icon">🔍</span>
+      <span class="brand-name">JobAgent <span class="brand-ai">AI</span></span>
+    </a>
+    <div class="nav-links" *ngIf="isLoggedIn">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/history"   routerLinkActive="active">History</a>
+      <a routerLink="/criteria"  routerLinkActive="active">My Criteria</a>
+      <a routerLink="/admin"     routerLinkActive="active">Admin</a>
+    </div>
+    <div class="nav-actions">
+      <ng-container *ngIf="!isLoggedIn; else loggedInTpl">
+        <a routerLink="/dashboard"  class="btn btn-ghost btn-sm">Sign In</a>
+        <a routerLink="/onboarding" class="btn btn-primary btn-sm">Get Started Free</a>
+      </ng-container>
+      <ng-template #loggedInTpl>
+        <div class="nav-status">
+          <span class="status-dot"></span>
+          <span>Next scan in 4h 23m</span>
+        </div>
+        <div class="nav-avatar" (click)="toggleMenu()">JD</div>
+        <div class="avatar-menu" *ngIf="menuOpen">
+          <a routerLink="/criteria"  (click)="menuOpen=false">My Criteria</a>
+          <a routerLink="/admin"     (click)="menuOpen=false">Admin Panel</a>
+          <div class="menu-divider"></div>
+          <a routerLink="/"          (click)="logout()" class="sign-out">Sign Out</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,32 @@
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+  color: #fff; padding: 100px 24px 80px; text-align: center;
+}
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.hero-badge { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); padding: 6px 16px; border-radius: 99px; font-size: 13px; margin-bottom: 24px; }
+h1 { font-size: 52px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; .highlight { color: #60a5fa; } }
+.hero-sub { font-size: 18px; color: #cbd5e1; max-width: 560px; margin: 0 auto 32px; line-height: 1.6; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px;
+  .btn-primary  { padding: 14px 28px; font-size: 16px; }
+  .btn-secondary { padding: 14px 28px; font-size: 16px; background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.3); }
+}
+.hero-note { font-size: 13px; color: #94a3b8; }
+.stats-bar { background: #fff; border-bottom: 1px solid #e2e8f0; }
+.stats-inner { max-width: 800px; margin: 0 auto; padding: 28px 24px; display: flex; align-items: center; justify-content: center; }
+.stat-item { text-align: center; padding: 0 40px; strong { display: block; font-size: 24px; font-weight: 800; color: #2563eb; } span { font-size: 13px; color: #64748b; } }
+.stat-sep { width: 1px; height: 40px; background: #e2e8f0; }
+.section { padding: 80px 0; }
+.section-gray { background: #f8fafc; }
+.section-header { text-align: center; margin-bottom: 48px; h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; } p { color: #64748b; font-size: 16px; } }
+.steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.step-card { background: #fff; border-radius: 12px; padding: 32px 28px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border-top: 3px solid #2563eb; .step-num { font-size: 36px; font-weight: 900; color: #dbeafe; margin-bottom: 16px; } h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; } p { color: #64748b; line-height: 1.6; } }
+.features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.feature-card { background: #fff; border-radius: 12px; padding: 28px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); .feature-icon { font-size: 28px; margin-bottom: 14px; } h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; } p { color: #64748b; font-size: 13px; line-height: 1.6; } }
+.report-preview { max-width: 680px; margin: 0 auto; .report-from { font-size: 13px; color: #64748b; margin-bottom: 8px; } .report-subject { font-size: 15px; font-weight: 600; margin-bottom: 16px; } .report-job { display: flex; gap: 16px; align-items: flex-start; } .rank-badge { background: linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; font-weight:800; font-size:13px; padding:6px 12px; border-radius:8px; white-space:nowrap; } .report-job-body { flex: 1; } .rj-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; } .rj-meta { font-size: 13px; color: #64748b; margin-bottom: 10px; } .rj-reason { font-size: 13px; color: #475569; font-style: italic; background: #f8fafc; padding: 12px; border-radius: 8px; border-left: 3px solid #2563eb; margin-bottom: 12px; line-height: 1.6; } .rj-chips { display: flex; flex-wrap: wrap; gap: 6px; } }
+.cta-section { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; padding: 80px 24px; text-align: center; }
+.cta-inner { max-width: 500px; margin: 0 auto; h2 { font-size: 32px; font-weight: 800; margin-bottom: 12px; } p { color: rgba(255,255,255,.8); margin-bottom: 28px; font-size: 16px; } .btn-primary { background: #fff; color: #2563eb; padding: 14px 32px; font-size: 16px; } }
+.footer { background: #0f172a; color: #94a3b8; padding: 32px 24px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-brand { color: #e2e8f0; font-size: 16px; }
+.footer-links { display: flex; gap: 20px; a { font-size: 13px; color: #94a3b8; &:hover { color: #e2e8f0; } } }
+.footer-copy { font-size: 13px; }

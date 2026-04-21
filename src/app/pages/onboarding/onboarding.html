@@ -1,0 +1,141 @@
+<div class="ob-page">
+  <div class="ob-header">
+    <a routerLink="/" class="ob-brand">🔍 JobAgent <strong>AI</strong></a>
+  </div>
+
+  <div class="ob-container">
+    <div class="ob-progress">
+      <div class="ob-progress-bar" [style.width]="progressWidth()"></div>
+    </div>
+    <p class="ob-step-label">Step {{ step }} of {{ totalSteps }}</p>
+
+    <!-- Step 1 -->
+    <div class="ob-card card" *ngIf="step === 1">
+      <h2>What are you looking for?</h2>
+      <p class="ob-sub">Be specific — "Senior .NET" beats "Developer"</p>
+
+      <div class="form-group">
+        <label>Job Title / Role</label>
+        <input type="text" [(ngModel)]="role" placeholder="e.g. Senior .NET Developer" />
+      </div>
+
+      <div class="form-group">
+        <label>Experience Level</label>
+        <div class="radio-group">
+          <label class="radio-opt" [class.active]="level==='junior'"><input type="radio" name="level" value="junior" [(ngModel)]="level"> Junior (0–2 yrs)</label>
+          <label class="radio-opt" [class.active]="level==='mid'"><input type="radio" name="level" value="mid" [(ngModel)]="level"> Mid (3–5 yrs)</label>
+          <label class="radio-opt" [class.active]="level==='senior'"><input type="radio" name="level" value="senior" [(ngModel)]="level"> Senior (5+ yrs)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Employment Type</label>
+        <div class="radio-group">
+          <label class="radio-opt" [class.active]="employmentType==='fulltime'"><input type="radio" name="emp" value="fulltime" [(ngModel)]="employmentType"> Full Time</label>
+          <label class="radio-opt" [class.active]="employmentType==='contract'"><input type="radio" name="emp" value="contract" [(ngModel)]="employmentType"> Contract</label>
+          <label class="radio-opt" [class.active]="employmentType==='any'"><input type="radio" name="emp" value="any" [(ngModel)]="employmentType"> Any</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Work Location</label>
+        <div class="radio-group">
+          <label class="radio-opt" [class.active]="workLocation==='remote'"><input type="radio" name="loc" value="remote" [(ngModel)]="workLocation"> Remote</label>
+          <label class="radio-opt" [class.active]="workLocation==='hybrid'"><input type="radio" name="loc" value="hybrid" [(ngModel)]="workLocation"> Hybrid</label>
+          <label class="radio-opt" [class.active]="workLocation==='onsite'"><input type="radio" name="loc" value="onsite" [(ngModel)]="workLocation"> On-site</label>
+          <label class="radio-opt" [class.active]="workLocation==='any'"><input type="radio" name="loc" value="any" [(ngModel)]="workLocation"> Any</label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" (click)="next()">Next →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="ob-card card" *ngIf="step === 2">
+      <h2>Location &amp; Salary</h2>
+      <p class="ob-sub">Tell us where and what you're targeting</p>
+
+      <div class="form-group">
+        <label>Preferred Locations</label>
+        <div class="tag-input">
+          <span class="tag" *ngFor="let l of locations; let i = index">{{ l }} <button (click)="removeLocation(i)">×</button></span>
+          <input type="text" [(ngModel)]="newLocation" (keydown.enter)="addLocation()" placeholder="Add city or 'Remote'" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Salary Range (Annual) — ${{ salaryMin | number }} to ${{ salaryMax | number }}</label>
+        <div class="range-row">
+          <span class="range-label">$80k</span>
+          <input type="range" min="80000" max="200000" step="5000" [(ngModel)]="salaryMin" class="range-slider" />
+          <input type="range" min="80000" max="200000" step="5000" [(ngModel)]="salaryMax" class="range-slider" />
+          <span class="range-label">$200k</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Must-Have Skills <span class="label-hint">(AI uses these to score jobs)</span></label>
+        <div class="tag-input">
+          <span class="tag" *ngFor="let s of mustHaveSkills; let i = index">{{ s }} <button (click)="removeSkill(i)">×</button></span>
+          <input type="text" [(ngModel)]="newSkill" (keydown.enter)="addSkill()" placeholder="Add skill + Enter" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Nice-to-Have Skills <span class="label-hint">(boosts ranking, not required)</span></label>
+        <div class="tag-input">
+          <span class="tag tag-soft" *ngFor="let s of niceSkills">{{ s }} <button>×</button></span>
+          <input type="text" placeholder="Add skill + Enter" />
+        </div>
+      </div>
+
+      <div class="ob-nav">
+        <button class="btn btn-secondary" (click)="back()">← Back</button>
+        <button class="btn btn-primary" (click)="next()">Next →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="ob-card card" *ngIf="step === 3">
+      <h2>Alert Preferences</h2>
+      <p class="ob-sub">How and when should we notify you?</p>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="alertEmail" placeholder="your@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Report Frequency</label>
+        <div class="radio-group">
+          <label class="radio-opt" [class.active]="alertFrequency==='twice'"><input type="radio" name="freq" value="twice" [(ngModel)]="alertFrequency"> Twice daily (6am + 6pm)</label>
+          <label class="radio-opt" [class.active]="alertFrequency==='daily'"><input type="radio" name="freq" value="daily" [(ngModel)]="alertFrequency"> Daily (6am only)</label>
+          <label class="radio-opt" [class.active]="alertFrequency==='weekly'"><input type="radio" name="freq" value="weekly" [(ngModel)]="alertFrequency"> Weekly digest</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Minimum Match Score to Notify</label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="minscore" value="6"> 6+ / 10</label>
+          <label class="radio-opt active"><input type="radio" name="minscore" value="7" checked> 7+ / 10 (recommended)</label>
+          <label class="radio-opt"><input type="radio" name="minscore" value="8"> 8+ / 10 (strict)</label>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-title">✅ Your Setup</div>
+        <div class="summary-row"><span>Role</span><strong>{{ role }}</strong></div>
+        <div class="summary-row"><span>Level</span><strong>{{ level | titlecase }}</strong></div>
+        <div class="summary-row"><span>Location</span><strong>{{ locations.join(', ') }}</strong></div>
+        <div class="summary-row"><span>Salary</span><strong>${{ salaryMin | number }}–${{ salaryMax | number }}</strong></div>
+        <div class="summary-row"><span>Skills</span><strong>{{ mustHaveSkills.join(', ') }}</strong></div>
+      </div>
+
+      <div class="ob-nav">
+        <button class="btn btn-secondary" (click)="back()">← Back</button>
+        <button class="btn btn-primary" (click)="finish()">🚀 Start Finding Jobs</button>
+      </div>
+    </div>
+  </div>
+</div>

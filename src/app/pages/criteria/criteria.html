@@ -1,0 +1,107 @@
+<app-navbar [isLoggedIn]="true" />
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>My Criteria</h1><p class="page-sub">The AI uses these to score and rank every job it finds</p></div>
+    <button class="btn btn-primary btn-sm" (click)="save()">{{ saved ? '✓ Saved!' : 'Save Changes' }}</button>
+  </div>
+
+  <div class="criteria-grid">
+    <!-- Left column -->
+    <div class="criteria-col">
+      <div class="card criteria-section">
+        <h3>Role &amp; Preferences</h3>
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" [(ngModel)]="role" />
+        </div>
+        <div class="form-group">
+          <label>Experience Level</label>
+          <div class="radio-group">
+            <label class="radio-opt" [class.active]="level==='junior'"><input type="radio" name="level" value="junior" [(ngModel)]="level"> Junior</label>
+            <label class="radio-opt" [class.active]="level==='mid'"><input type="radio" name="level" value="mid" [(ngModel)]="level"> Mid</label>
+            <label class="radio-opt" [class.active]="level==='senior'"><input type="radio" name="level" value="senior" [(ngModel)]="level"> Senior</label>
+            <label class="radio-opt" [class.active]="level==='staff'"><input type="radio" name="level" value="staff" [(ngModel)]="level"> Staff+</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Location</label>
+          <div class="radio-group">
+            <label class="radio-opt" [class.active]="workLocation==='remote'"><input type="radio" name="wl" value="remote" [(ngModel)]="workLocation"> Remote Only</label>
+            <label class="radio-opt" [class.active]="workLocation==='hybrid'"><input type="radio" name="wl" value="hybrid" [(ngModel)]="workLocation"> Hybrid OK</label>
+            <label class="radio-opt" [class.active]="workLocation==='any'"><input type="radio" name="wl" value="any" [(ngModel)]="workLocation"> Any</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Locations</label>
+          <div class="tag-input">
+            <span class="tag" *ngFor="let l of locations; let i=index">{{ l }} <button (click)="removeLoc(i)">×</button></span>
+            <input type="text" [(ngModel)]="newLoc" (keydown.enter)="addLoc()" placeholder="Add + Enter" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card criteria-section">
+        <h3>Salary Range</h3>
+        <div class="salary-display">${{ salaryMin | number }} — ${{ salaryMax | number }}</div>
+        <div class="form-group">
+          <label>Minimum</label>
+          <input type="range" min="60000" max="200000" step="5000" [(ngModel)]="salaryMin" class="range-slider" />
+        </div>
+        <div class="form-group">
+          <label>Maximum</label>
+          <input type="range" min="60000" max="200000" step="5000" [(ngModel)]="salaryMax" class="range-slider" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="criteria-col">
+      <div class="card criteria-section">
+        <h3>Must-Have Skills</h3>
+        <p class="criteria-hint">Jobs missing these skills will score lower</p>
+        <div class="tag-input">
+          <span class="tag" *ngFor="let s of mustSkills; let i=index">{{ s }} <button (click)="removeSkill(i)">×</button></span>
+          <input type="text" [(ngModel)]="newSkill" (keydown.enter)="addSkill()" placeholder="Add skill + Enter" />
+        </div>
+      </div>
+
+      <div class="card criteria-section">
+        <h3>Nice-to-Have Skills</h3>
+        <p class="criteria-hint">Boosts ranking but not required</p>
+        <div class="tag-input">
+          <span class="tag tag-soft" *ngFor="let s of niceSkills; let i=index">{{ s }} <button (click)="removeNice(i)">×</button></span>
+          <input type="text" [(ngModel)]="newNice" (keydown.enter)="addNice()" placeholder="Add skill + Enter" />
+        </div>
+      </div>
+
+      <div class="card criteria-section">
+        <h3>Alert Settings</h3>
+        <div class="form-group">
+          <label>Report Frequency</label>
+          <div class="radio-group">
+            <label class="radio-opt" [class.active]="alertFrequency==='twice'"><input type="radio" name="freq" value="twice" [(ngModel)]="alertFrequency"> Twice daily</label>
+            <label class="radio-opt" [class.active]="alertFrequency==='daily'"><input type="radio" name="freq" value="daily" [(ngModel)]="alertFrequency"> Daily</label>
+            <label class="radio-opt" [class.active]="alertFrequency==='weekly'"><input type="radio" name="freq" value="weekly" [(ngModel)]="alertFrequency"> Weekly</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Minimum Match Score</label>
+          <div class="radio-group">
+            <label class="radio-opt" [class.active]="minScore==='6'"><input type="radio" name="ms" value="6" [(ngModel)]="minScore"> 6 / 10</label>
+            <label class="radio-opt" [class.active]="minScore==='7'"><input type="radio" name="ms" value="7" [(ngModel)]="minScore"> 7 / 10</label>
+            <label class="radio-opt" [class.active]="minScore==='8'"><input type="radio" name="ms" value="8" [(ngModel)]="minScore"> 8 / 10</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-zone card">
+        <h4>Danger Zone</h4>
+        <p>Pause or delete this search criteria</p>
+        <div class="danger-actions">
+          <button class="btn btn-secondary btn-sm">⏸ Pause Alerts</button>
+          <button class="btn btn-danger btn-sm">🗑 Delete Criteria</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

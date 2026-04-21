@@ -1,0 +1,98 @@
+<app-navbar [isLoggedIn]="false" />
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✨ AI-Powered Job Discovery</div>
+    <h1>Find Your Next Role<br><span class="highlight">While You Sleep</span></h1>
+    <p class="hero-sub">Set your criteria once. Our AI scans 50,000+ jobs every 6 hours and emails you only the ones worth your time — ranked and explained.</p>
+    <div class="hero-cta">
+      <a routerLink="/onboarding" class="btn btn-primary">Get Started Free →</a>
+      <a routerLink="/dashboard"  class="btn btn-secondary">See a Demo</a>
+    </div>
+    <p class="hero-note">No credit card required · Free plan available · Setup in 2 minutes</p>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><strong>50,000+</strong><span>Jobs scanned daily</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><strong>6 hours</strong><span>Scan frequency</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><strong>8.4 / 10</strong><span>Avg match score</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><strong>Zero</strong><span>Duplicate jobs shown</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="page-container">
+    <div class="section-header"><h2>How It Works</h2><p>Three steps to never miss a great opportunity</p></div>
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let s of steps">
+        <div class="step-num">{{ s.num }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-gray">
+  <div class="page-container">
+    <div class="section-header"><h2>Everything You Need</h2><p>Built for serious job seekers who value their time</p></div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon">{{ f.icon }}</div>
+        <h4>{{ f.title }}</h4>
+        <p>{{ f.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="page-container">
+    <div class="section-header"><h2>What Your Daily Report Looks Like</h2><p>Real AI reasoning — not just a list of links</p></div>
+    <div class="report-preview card">
+      <div class="report-from">📧 From: JobAgent AI &lt;reports&#64;jobagent.ai&gt;</div>
+      <div class="report-subject">🎯 5 New Matches — Senior .NET Developer · Today 6:02am</div>
+      <div class="divider"></div>
+      <div class="report-job">
+        <div class="rank-badge">#1</div>
+        <div class="report-job-body">
+          <div class="score-bar" style="margin-bottom:10px">
+            <div class="bar-track"><div class="bar-fill" style="width:91%"></div></div>
+            <span class="bar-label">9.1 / 10</span>
+          </div>
+          <div class="rj-title">Senior .NET Engineer — <strong>Stripe</strong></div>
+          <div class="rj-meta">Remote &nbsp;·&nbsp; $140,000–$170,000 &nbsp;·&nbsp; Posted 3 hours ago</div>
+          <div class="rj-reason">"Strong match on all 5 must-have skills. Stripe is remote-first and pays above your $120k floor. The role is exactly senior level with Azure explicitly required."</div>
+          <div class="rj-chips">
+            <span class="chip matched">✓ C#</span>
+            <span class="chip matched">✓ .NET</span>
+            <span class="chip matched">✓ Azure</span>
+            <span class="chip matched">✓ SQL</span>
+            <span class="chip matched">✓ Remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Stop Scrolling Job Boards Manually</h2>
+    <p>Let AI do the searching while you focus on what matters</p>
+    <a routerLink="/onboarding" class="btn btn-primary">Start For Free →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">🔍 JobAgent <strong>AI</strong></div>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+    <div class="footer-copy">© 2025 JobAgent AI. All rights reserved.</div>
+  </div>
+</footer>
